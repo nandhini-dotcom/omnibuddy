@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+/* Lets Tailwind's dark: prefix work with our .dark class */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens: LIGHT theme ---------- */
+:root {
+  --page: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #eef0f8;
+  --line: #e3e6f0;
+  --ink: #0f1226;
+  --ink-soft: #5b6178;
+  --brand: #5457e6;
+  --shadow-soft: 0 10px 30px -12px rgba(30, 41, 99, 0.18);
+  --glow-1: rgba(99, 102, 241, 0.22);
+  --glow-2: rgba(217, 70, 239, 0.16);
+}
+
+/* ---------- Design tokens: DARK theme ---------- */
+.dark {
+  --page: #0a0b1a;
+  --surface: #12142b;
+  --surface-2: #1a1d3a;
+  --line: #262a4d;
+  --ink: #f2f3fb;
+  --ink-soft: #9aa0c3;
+  --brand: #8b93ff;
+  --shadow-soft: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  --glow-1: rgba(99, 102, 241, 0.28);
+  --glow-2: rgba(217, 70, 239, 0.18);
+}
+
+/* Turns the tokens into Tailwind classes:
+   bg-page, bg-surface, bg-surface-2, border-line, text-ink, text-ink-soft, text-brand */
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-brand: var(--brand);
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    "Nirmala UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--page);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.3);
+}
+
+/* ---------- Reusable components ---------- */
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease, background-color 0.15s ease,
+      color 0.15s ease;
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .btn-lg {
+    padding: 0.8rem 1.4rem;
+    font-size: 0.95rem;
+  }
+  .btn-primary {
+    color: #fff;
+    background-image: linear-gradient(135deg, #6366f1, #a855f7 60%, #d946ef);
+    box-shadow: 0 8px 20px -8px rgba(99, 102, 241, 0.7);
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn-outline:hover {
+    background: var(--surface-2);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-soft);
+  }
+  .btn-ghost:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid var(--line);
+    border-radius: 9999px;
+    background: var(--surface);
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--brand);
+  }
+
+  .gradient-text {
+    background-image: linear-gradient(135deg, #6366f1, #a855f7, #d946ef);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-bg {
+    background-image: radial-gradient(60rem 30rem at 8% -10%, var(--glow-1), transparent 60%),
+      radial-gradient(50rem 28rem at 96% 0%, var(--glow-2), transparent 60%);
+  }
+}
+
+/* ---------- Animations ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
